@@ -1,0 +1,3 @@
+-- Prompt 31 final-hardening migration marker.
+-- Generate and review executable SQL with Prisma before deployment.
+-- Production release gate MUST fail while this marker remains ungenerated.

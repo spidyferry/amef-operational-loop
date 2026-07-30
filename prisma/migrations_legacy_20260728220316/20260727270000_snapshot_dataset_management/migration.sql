@@ -1,0 +1,7 @@
+-- Prompt 27 additive schema is represented in prisma/schema.prisma.
+-- Generate reviewed SQL with `prisma migrate dev --create-only` in a dependency-complete environment.
+-- Required production controls:
+-- 1. immutable Dataset Version membership/labels/splits after FROZEN;
+-- 2. immutable Snapshot source and label lineage;
+-- 3. check: AMEF_SAFE_ABSTENTION implies candidate_state IS NULL;
+-- 4. unique source identity hash for idempotent snapshots.

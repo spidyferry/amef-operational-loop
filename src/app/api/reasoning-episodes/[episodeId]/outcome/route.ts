@@ -1,0 +1,17 @@
+import { NextRequest, NextResponse } from "next/server";
+import { withPermission } from "@/modules/identity/application/route-guard";
+import { outcomeService } from "@/modules/reasoning";
+export async function GET(
+  req: NextRequest,
+  { params }: { params: { episodeId: string } },
+) {
+  return withPermission(req, "trace.read", async (c) => {
+    const x = await outcomeService.getByEpisode(
+      params.episodeId,
+      c.user.tenantId,
+    );
+    return x
+      ? NextResponse.json(x)
+      : NextResponse.json({ error: "Outcome not found" }, { status: 404 });
+  });
+}

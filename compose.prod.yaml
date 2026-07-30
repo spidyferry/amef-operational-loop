@@ -1,0 +1,46 @@
+services:
+  app:
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    environment:
+      NODE_ENV: production
+      SEED_DEMO_ACCOUNTS: "false"
+      AUTH_SECRET: ""
+      AUTH_SECRET_FILE: /run/secrets/auth_secret
+    secrets:
+      - auth_secret
+
+  worker:
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    environment:
+      NODE_ENV: production
+      AUTH_SECRET: ""
+      AUTH_SECRET_FILE: /run/secrets/auth_secret
+    secrets:
+      - auth_secret
+
+  postgres:
+    ports: []
+
+  minio:
+    ports: []
+
+  prometheus:
+    ports: []
+
+  grafana:
+    ports: []
+
+secrets:
+  auth_secret:
+    file: ./secrets/auth_secret.txt

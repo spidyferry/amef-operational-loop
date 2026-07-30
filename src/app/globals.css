@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 11%;
+
+    --accent: 210 40% 90%;
+    --accent-foreground: 222 47% 11%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --error: 0 84% 60%;
+    --error-foreground: 0 0% 100%;
+
+    --info: 200 85% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 199 89% 48%;
+
+    /* Candidate State tokens — S1 through S4, no S5 */
+    --s1-bg: 187 85% 90%;
+    --s1-fg: 187 80% 25%;
+    --s1-border: 187 70% 55%;
+    --s1-pattern: "░";
+
+    --s2-bg: 142 65% 88%;
+    --s2-fg: 142 60% 25%;
+    --s2-border: 142 50% 50%;
+    --s2-pattern: "▒";
+
+    --s3-bg: 38 85% 88%;
+    --s3-fg: 38 80% 25%;
+    --s3-border: 38 70% 50%;
+    --s3-pattern: "▓";
+
+    --s4-bg: 0 75% 88%;
+    --s4-fg: 0 70% 25%;
+    --s4-border: 0 60% 50%;
+    --s4-pattern: "█";
+
+    /* Outcome / non-candidate-state tokens */
+    --unavailable-bg: 248 30% 90%;
+    --unavailable-fg: 248 20% 40%;
+    --unavailable-border: 248 15% 55%;
+    --unavailable-pattern: "?";
+
+    --stale-bg: 280 20% 90%;
+    --stale-fg: 280 15% 40%;
+    --stale-border: 280 10% 55%;
+    --stale-pattern: "~";
+
+    --closed-bg: 215 25% 85%;
+    --closed-fg: 215 20% 35%;
+    --closed-border: 215 15% 50%;
+    --closed-pattern: "✕";
+
+    --restricted-bg: 45 35% 88%;
+    --restricted-fg: 45 30% 35%;
+    --restricted-border: 45 20% 50%;
+    --restricted-pattern: "!";
+
+    --maintenance-bg: 190 20% 88%;
+    --maintenance-fg: 190 15% 38%;
+    --maintenance-border: 190 10% 50%;
+    --maintenance-pattern: "⚙";
+
+    --tech-failure-bg: 340 30% 90%;
+    --tech-failure-fg: 340 25% 35%;
+    --tech-failure-border: 340 20% 50%;
+    --tech-failure-pattern: "⚠";
+
+    --radius: 0.625rem;
+
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --accent: 217 33% 25%;
+    --accent-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --error: 0 84% 60%;
+    --error-foreground: 0 0% 100%;
+
+    --info: 200 85% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 199 89% 48%;
+
+    --s1-bg: 187 50% 20%;
+    --s1-fg: 187 60% 80%;
+    --s1-border: 187 50% 45%;
+
+    --s2-bg: 142 40% 20%;
+    --s2-fg: 142 50% 80%;
+    --s2-border: 142 40% 45%;
+
+    --s3-bg: 38 50% 20%;
+    --s3-fg: 38 60% 80%;
+    --s3-border: 38 50% 45%;
+
+    --s4-bg: 0 50% 20%;
+    --s4-fg: 0 60% 80%;
+    --s4-border: 0 50% 45%;
+
+    --unavailable-bg: 248 15% 22%;
+    --unavailable-fg: 248 10% 70%;
+    --unavailable-border: 248 10% 40%;
+
+    --stale-bg: 280 10% 22%;
+    --stale-fg: 280 8% 70%;
+    --stale-border: 280 8% 40%;
+
+    --closed-bg: 215 15% 22%;
+    --closed-fg: 215 12% 70%;
+    --closed-border: 215 10% 40%;
+
+    --restricted-bg: 45 15% 22%;
+    --restricted-fg: 45 12% 70%;
+    --restricted-border: 45 10% 40%;
+
+    --maintenance-bg: 190 10% 22%;
+    --maintenance-fg: 190 8% 70%;
+    --maintenance-border: 190 8% 40%;
+
+    --tech-failure-bg: 340 15% 22%;
+    --tech-failure-fg: 340 12% 70%;
+    --tech-failure-border: 340 10% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

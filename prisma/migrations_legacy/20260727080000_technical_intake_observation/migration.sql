@@ -1,0 +1,23 @@
+CREATE TABLE "observation" (
+  "id" UUID PRIMARY KEY, "tenant_id" UUID NOT NULL, "producer_id" UUID NOT NULL,
+  "producer_registration_id" UUID NOT NULL, "observation_mode" TEXT NOT NULL,
+  "original_representation" JSONB NOT NULL, "schema_version" TEXT NOT NULL,
+  "represented_time" TIMESTAMPTZ(3) NOT NULL, "represented_time_precision" TEXT NOT NULL,
+  "represented_time_uncertainty" DECIMAL(12,3), "submitted_time" TIMESTAMPTZ(3) NOT NULL,
+  "received_time" TIMESTAMPTZ(3) NOT NULL, "recorded_time" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "purpose_hints" TEXT[] NOT NULL, "lifecycle" TEXT NOT NULL DEFAULT 'RECORDED',
+  "correlation_id" TEXT, "causation_id" TEXT, "request_id" TEXT, "integrity_hash" TEXT NOT NULL,
+  "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "observation_tenant_id_fkey" FOREIGN KEY ("tenant_id") REFERENCES "tenant"("id"),
+  CONSTRAINT "observation_producer_id_fkey" FOREIGN KEY ("producer_id") REFERENCES "producer"("id"),
+  CONSTRAINT "observation_producer_registration_id_fkey" FOREIGN KEY ("producer_registration_id") REFERENCES "producer_registration"("id")
+);
+CREATE INDEX "observation_tenant_id_represented_time_idx" ON "observation"("tenant_id","represented_time");
+CREATE INDEX "observation_producer_id_recorded_time_idx" ON "observation"("producer_id","recorded_time");
+CREATE TABLE "observation_target_assertion" ("id" UUID PRIMARY KEY,"observation_id" UUID NOT NULL,"facility_id" UUID,"zone_id" UUID,"assertion_type" TEXT NOT NULL,"asserted_value" JSONB,"created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY("observation_id") REFERENCES "observation"("id"), FOREIGN KEY("facility_id") REFERENCES "facility"("id"), FOREIGN KEY("zone_id") REFERENCES "parking_zone"("id"));
+CREATE TABLE "observation_claim" ("id" UUID PRIMARY KEY,"observation_id" UUID NOT NULL,"claim_type" TEXT NOT NULL,"original_value" JSONB NOT NULL,"normalized_value" JSONB,"unit" TEXT,"target_assertion_id" UUID,"represented_time" TIMESTAMPTZ(3) NOT NULL,"producer_confidence" DECIMAL(6,5),"uncertainty" JSONB,"provenance" JSONB NOT NULL,"created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY("observation_id") REFERENCES "observation"("id"), FOREIGN KEY("target_assertion_id") REFERENCES "observation_target_assertion"("id"), CONSTRAINT "observation_claim_confidence_check" CHECK ("producer_confidence" IS NULL OR ("producer_confidence" >= 0 AND "producer_confidence" <= 1)));
+CREATE TABLE "observation_exposure" ("id" UUID PRIMARY KEY,"observation_id" UUID NOT NULL,"exposure_type" TEXT NOT NULL,"exposed_value" JSONB,"blindness_state" TEXT,"recorded_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY("observation_id") REFERENCES "observation"("id"));
+CREATE TABLE "observation_submission" ("id" UUID PRIMARY KEY,"observation_id" UUID NOT NULL,"idempotency_key" TEXT NOT NULL UNIQUE,"actor_user_id" UUID NOT NULL,"payload_hash" TEXT NOT NULL,"media_type" TEXT NOT NULL,"payload_size" INTEGER NOT NULL,"remote_address" TEXT,"user_agent" TEXT,"submitted_at" TIMESTAMPTZ(3) NOT NULL,"received_at" TIMESTAMPTZ(3) NOT NULL,"created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY("observation_id") REFERENCES "observation"("id"), FOREIGN KEY("actor_user_id") REFERENCES "user"("id"), CONSTRAINT "observation_submission_payload_size_check" CHECK ("payload_size" >= 0));
+CREATE TABLE "observation_artifact_reference" ("id" UUID PRIMARY KEY,"observation_id" UUID NOT NULL,"artifact_id" UUID NOT NULL,"purpose" TEXT,"created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE("observation_id","artifact_id"), FOREIGN KEY("observation_id") REFERENCES "observation"("id"), FOREIGN KEY("artifact_id") REFERENCES "artifact"("id"));
+CREATE TABLE "observation_correction_relation" ("id" UUID PRIMARY KEY,"original_observation_id" UUID NOT NULL,"correction_observation_id" UUID NOT NULL,"reason_code" TEXT NOT NULL,"corrected_field_mapping" JSONB NOT NULL,"created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE("original_observation_id","correction_observation_id"), FOREIGN KEY("original_observation_id") REFERENCES "observation"("id"), FOREIGN KEY("correction_observation_id") REFERENCES "observation"("id"));
+CREATE TABLE "observation_withdrawal" ("id" UUID PRIMARY KEY,"observation_id" UUID NOT NULL,"actor_user_id" UUID NOT NULL,"reason_code" TEXT NOT NULL,"notes" TEXT,"withdrawn_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY("observation_id") REFERENCES "observation"("id"), FOREIGN KEY("actor_user_id") REFERENCES "user"("id"));

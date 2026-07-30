@@ -1,0 +1,89 @@
+{
+  "extends": "next/core-web-vitals",
+  "overrides": [
+    {
+      "files": ["src/modules/**/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@prisma/client",
+                "message": "Domain layer must not import Prisma. Use repository interfaces instead."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@prisma/*", "prisma*"],
+                "message": "Domain layer must not import Prisma."
+              },
+              {
+                "group": ["next", "next/*", "@next/*"],
+                "message": "Domain layer must not import Next.js."
+              },
+              {
+                "group": ["@/modules/*/infrastructure/*", "@/server/*"],
+                "message": "Domain layer must not import infrastructure or server code."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/api/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@prisma/client",
+                "message": "API route handlers must not import Prisma directly. Delegate to application services."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@/server/db"],
+                "message": "API route handlers must not import the Prisma client directly. Delegate to application services."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/**",
+        "src/app/**/page.tsx",
+        "src/app/**/layout.tsx"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@prisma/client",
+                "message": "React components must not import Prisma."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@/server/db", "@/server/prisma*"],
+                "message": "React components must not import the database client."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**/*.ts", "src/app/**/*.tsx"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}

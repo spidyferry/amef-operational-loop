@@ -1,0 +1,5 @@
+scenario_code,scenario_name,primary_condition,what_is_demonstrated,expected_outcome_pattern
+THESIS-ALIGNED,Aligned Evidence,Operational sources support the same Candidate State,Concentrated support low entropy high margin,Substantive Estimate
+THESIS-CONFLICT,Conflicting Evidence,Operational sources support different Candidate States,Weight-sensitive dominance or unresolved conflict,Estimate or Safe Abstention according to sufficiency
+THESIS-TEMPORAL,Temporal Degradation,Evidence ages differ or exceed relevance horizon,Freshness and temporal relevance reduce contribution,Fresh evidence dominates or Safe Abstention
+THESIS-INSUFFICIENT,Insufficient Evidence,Evidence basis is empty or below minimum requirements,System does not force a state,Safe Abstention

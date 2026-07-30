@@ -1,0 +1,61 @@
+export const CRITICAL_RULES = [
+  ["AMEF-001", "Exactly four foundational representations"],
+  ["AMEF-002", "Exactly four AMEF processes"],
+  ["AMEF-003", "Technical Intake is not Qualification"],
+  ["AMEF-004", "Evidence only from successful Qualification"],
+  ["AMEF-005", "Evaluation does not mutate Evidence"],
+  ["AMEF-006", "Potential Influence owned by Evaluation"],
+  ["AMEF-007", "Effective Contribution owned by Reasoning"],
+  ["AMEF-008", "Sufficiency owned by Reasoning"],
+  ["AMEF-009", "Completed Reasoning outcome exclusivity"],
+  ["AMEF-010", "Technical failure creates no official outcome"],
+  ["AMEF-011", "Only S1-S4 and no S5"],
+  ["AMEF-012", "Safe Abstention has no Candidate State"],
+  ["AMEF-013", "Closed separate from Candidate State"],
+  ["AMEF-014", "Knowledge cannot replace Evidence"],
+  ["AMEF-015", "Knowledge cannot satisfy Sufficiency alone"],
+  ["AMEF-016", "Human Response enters through Observation"],
+  ["AMEF-017", "Model inference enters through Observation"],
+  ["AMEF-018", "Quarantine does not mutate outcomes"],
+  ["AMEF-019", "Reward does not affect evidential calculations"],
+  ["AMEF-020", "Correction is append-oriented"],
+  ["AMEF-021", "Configuration is versioned"],
+  ["AMEF-022", "Knowledge is versioned"],
+  ["AMEF-023", "Historical Configuration preserved"],
+  ["AMEF-024", "Traceability complete"],
+  ["AMEF-025", "Publication does no hidden fusion"],
+  ["AMEF-026", "Exact Replay uses frozen basis"],
+  ["AMEF-027", "Analytical Replay is non-operational"],
+] as const;
+export const GOLDEN_SCENARIOS = [
+  ["GS-01", "Strong Independent Agreement"],
+  ["GS-02", "High Conflict"],
+  ["GS-03", "No Current Evidence"],
+  ["GS-04", "Technical Failure"],
+  ["GS-05", "Single Approved CV Fallback"],
+  ["GS-06", "Crowd-Only Fallback Disabled"],
+  ["GS-07", "Copied Crowd Majority"],
+  ["GS-08", "Same-Artifact Model and Annotation"],
+  ["GS-09", "Closed Zone"],
+  ["GS-10", "Over-Capacity"],
+  ["GS-11", "Candidate-State Boundaries"],
+  ["GS-12", "Correction"],
+  ["GS-13", "Late Arrival"],
+  ["GS-14", "Knowledge Cannot Replace Evidence"],
+  ["GS-15", "Reward Independence"],
+  ["GS-16", "Exact Replay"],
+  ["GS-17", "Analytical Replay"],
+  ["GS-18", "Safe Abstention Presentation"],
+  ["GS-19", "Learning No Update"],
+  ["GS-20", "Producer Redemption"],
+] as const;
+export function releaseGate(checks: Record<string, boolean>) {
+  const blocking = Object.entries(checks)
+    .filter(([, v]) => !v)
+    .map(([k]) => k);
+  return {
+    status: blocking.length ? "FAIL" : "PASS",
+    blockingReasons: blocking,
+    warnings: [],
+  };
+}

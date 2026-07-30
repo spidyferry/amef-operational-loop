@@ -1,0 +1,4 @@
+-- Prompt 30 migration is intentionally additive.
+-- Generate and review the complete SQL with Prisma 5.18 in a dependency-complete environment:
+--   npx prisma migrate dev --name research_analytics_conformance
+-- This marker prevents false claims that an unverified generated migration has been executed.

@@ -1,0 +1,3 @@
+# Final Release Architecture
+
+Base services are app, worker, PostgreSQL, MinIO, and minio-init. Optional profiles are cv, model-runtime, observability, and performance. PostgreSQL remains the authoritative semantic and workflow store; MinIO stores private Artifacts; the worker handles bounded idempotent asynchronous processing. Current Status, trace, analytics, and trust are rebuildable projections. Release Baseline identifies source, packages, image, migrations, Configuration, methods, Knowledge, models, Dataset/API schemas, conformance, scenarios, security scan, backup verification, and SBOM.

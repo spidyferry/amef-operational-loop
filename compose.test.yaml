@@ -1,0 +1,9 @@
+services:
+  postgres:
+    tmpfs: [/var/lib/postgresql/data]
+  minio:
+    tmpfs: [/data]
+  app:
+    environment:
+      NODE_ENV: test
+      SEED_DEMO_ACCOUNTS: "true"

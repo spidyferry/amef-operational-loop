@@ -1,0 +1,4 @@
+{
+  "research:run": "tsx scripts/research/run-research-scenarios.ts",
+  "test:research-runner": "vitest run tests/unit/research/research-scenario-definitions.test.ts tests/unit/research/evaluation-empty-basis.test.ts"
+}

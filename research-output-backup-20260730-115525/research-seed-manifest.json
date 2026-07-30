@@ -1,0 +1,840 @@
+{
+  "generatedAt": "2026-07-30T01:48:41.198Z",
+  "cohortId": "557987a6-8f88-43be-992f-1f265252ebd3",
+  "tenantId": "e85f5878-c31c-4130-a5f4-95b21b19ad68",
+  "facilityId": "633933ec-e33a-4f94-b41e-86b8e3ab9400",
+  "zoneId": "2466d7ae-8d80-471f-b0ce-3d3681f0c8e9",
+  "zoneVersionId": "138adf06-bbdd-4772-85d8-5678926fed81",
+  "baseTime": "2026-08-01T08:00:00.000Z",
+  "configurationFreezeTime": "2026-07-31T08:00:00.000Z",
+  "scenarioCount": 4,
+  "reasoningEpisodeFixtureCount": 20,
+  "observationCount": 37,
+  "evidenceCount": 35,
+  "expectedOutcomeDistribution": {
+    "ESTIMATE": 12,
+    "SAFE_ABSTENTION": 8
+  },
+  "scenarios": [
+    {
+      "code": "THESIS-ALIGNED",
+      "name": "Evidence memadai dan selaras",
+      "episodeCount": 5,
+      "expectedEstimateCount": 5,
+      "expectedSafeAbstentionCount": 0
+    },
+    {
+      "code": "THESIS-CONFLICT",
+      "name": "Conflict sederhana",
+      "episodeCount": 5,
+      "expectedEstimateCount": 3,
+      "expectedSafeAbstentionCount": 2
+    },
+    {
+      "code": "THESIS-TEMPORAL",
+      "name": "Evidence stale atau tidak relevan secara temporal",
+      "episodeCount": 5,
+      "expectedEstimateCount": 4,
+      "expectedSafeAbstentionCount": 1
+    },
+    {
+      "code": "THESIS-INSUFFICIENT",
+      "name": "Tidak ada Evidence yang memadai",
+      "episodeCount": 5,
+      "expectedEstimateCount": 0,
+      "expectedSafeAbstentionCount": 5
+    }
+  ],
+  "episodes": [
+    {
+      "scenarioCode": "THESIS-ALIGNED",
+      "episodeCode": "ALN-01",
+      "title": "Aligned S1 — low occupancy",
+      "referenceTime": "2026-08-01T08:00:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "38fcc8c8-b5a6-41b3-b86d-812a99aba99f",
+          "evidenceIds": [
+            "7ca10014-9ec8-40c9-8ddd-47f3577c72ec"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "49017b80-04ca-4552-96e2-68fb2b38afcd",
+          "evidenceIds": [
+            "2cea4ca5-28a9-4cfe-a419-965a800ffb37"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S1",
+        "conflictExpected": false
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-ALIGNED",
+      "episodeCode": "ALN-02",
+      "title": "Aligned S2 — moderate occupancy",
+      "referenceTime": "2026-08-01T08:01:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "da0f6daa-7afc-4757-8210-20e9514c0258",
+          "evidenceIds": [
+            "16c9a3ab-60b4-42a7-9586-bc278ef31989"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "eb3d4ada-3a72-402a-bcb5-e73c6391bd0a",
+          "evidenceIds": [
+            "8e17bbdc-cdca-4d79-a3cf-290c672134d4"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S2",
+        "conflictExpected": false
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-ALIGNED",
+      "episodeCode": "ALN-03",
+      "title": "Aligned S2 — upper S2 boundary",
+      "referenceTime": "2026-08-01T08:02:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "f8153c81-3266-449f-bfa9-2f89dfba858e",
+          "evidenceIds": [
+            "6cea22b8-8cd5-4a63-a1ca-ec35b594ecb8"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "af101808-3b59-45ba-b48b-4608f2491807",
+          "evidenceIds": [
+            "757e98f1-fd9a-425f-94f6-f4de33b11b09"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S2",
+        "conflictExpected": false
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-ALIGNED",
+      "episodeCode": "ALN-04",
+      "title": "Aligned S3 — almost full",
+      "referenceTime": "2026-08-01T08:03:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "b8848551-af67-411f-86c9-5af7d7c8d363",
+          "evidenceIds": [
+            "60ae6020-20df-4372-98c9-93cbc4e79c59"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "1c485ba1-8070-400a-b323-0cc918308dbe",
+          "evidenceIds": [
+            "59010de5-3e1f-4445-a98d-facad5faafb0"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S3",
+        "conflictExpected": false
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-ALIGNED",
+      "episodeCode": "ALN-05",
+      "title": "Aligned S4 — full capacity",
+      "referenceTime": "2026-08-01T08:04:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "e016caf6-af9d-494b-acba-0069f6f389a6",
+          "evidenceIds": [
+            "096475d3-8e9f-48fe-9cd8-b18d3b13a2d2"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "42505339-cb1a-4902-9404-1f19d5f8a9ae",
+          "evidenceIds": [
+            "8035bc0a-7adb-4c29-9187-4dee65e2fa88"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S4",
+        "conflictExpected": false
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-CONFLICT",
+      "episodeCode": "CON-01",
+      "title": "Adjacent conflict with stronger CV support",
+      "referenceTime": "2026-08-01T08:05:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "6d273a73-bdcf-4437-8b20-704015429fc9",
+          "evidenceIds": [
+            "05121c47-8f24-4970-b52d-6c0a1e7a8af5"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "bf4ff4d6-946b-4957-aa02-0ab939aa91db",
+          "evidenceIds": [
+            "f311d60c-68be-49b6-9fa1-1fdd67651d06"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S2",
+        "conflictExpected": true
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-CONFLICT",
+      "episodeCode": "CON-02",
+      "title": "Moderate equal conflict causing Safe Abstention",
+      "referenceTime": "2026-08-01T08:06:00.000Z",
+      "observationCount": 3,
+      "evidenceCount": 3,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 3
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "fddba98a-6d9d-48d4-a550-ab7f5562ada0",
+          "evidenceIds": [
+            "7715080f-b217-4313-a3b2-1d68ce968631"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "9262460c-c662-4cd6-a8f8-94d96852b7a0",
+          "evidenceIds": [
+            "9fa5edd4-ac79-4acb-b0df-c4976432ec6e"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "VALIDATOR",
+          "observationId": "c1fe476b-e4cb-4ab6-bdfc-7bc73d4cd060",
+          "evidenceIds": [
+            "3ffa3192-66ab-43c6-a043-6148d852ba38"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": true,
+        "reasonAnyOf": [
+          "INSUFFICIENT_TOP_STATE_SUPPORT",
+          "INSUFFICIENT_SUPPORT_MARGIN"
+        ]
+      },
+      "learningSource": true,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-CONFLICT",
+      "episodeCode": "CON-03",
+      "title": "Severe equal conflict causing Safe Abstention",
+      "referenceTime": "2026-08-01T08:07:00.000Z",
+      "observationCount": 3,
+      "evidenceCount": 3,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 3
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "d3b7dd6c-1730-4669-8348-7e9df11bced1",
+          "evidenceIds": [
+            "87b63fa9-6f80-41f8-834e-9f9830181903"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "ff2614ef-d1f8-4998-8e61-991ea4b82ead",
+          "evidenceIds": [
+            "430be3ed-1654-4e22-be97-9b7b19ccf9f4"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "VALIDATOR",
+          "observationId": "85ad4a36-e9ee-444d-980c-a9da23b75c5c",
+          "evidenceIds": [
+            "99447c6a-1e63-4a33-9648-f94333b27c3e"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": true,
+        "reasonAnyOf": [
+          "INSUFFICIENT_TOP_STATE_SUPPORT",
+          "INSUFFICIENT_SUPPORT_MARGIN"
+        ]
+      },
+      "learningSource": true,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-CONFLICT",
+      "episodeCode": "CON-04",
+      "title": "Adjacent conflict with stronger field support",
+      "referenceTime": "2026-08-01T08:08:00.000Z",
+      "observationCount": 3,
+      "evidenceCount": 3,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 3
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "57f7ae3f-e607-4053-81a7-4876272bf854",
+          "evidenceIds": [
+            "89556391-6ab8-4147-93ce-c0127e512c7b"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "8f6045c9-8580-4e93-aa99-c155f3467aa6",
+          "evidenceIds": [
+            "a956e053-3dad-427e-a655-5b9d03e0a571"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "VALIDATOR",
+          "observationId": "b59eab90-884f-4fb9-8222-a6db56639ccc",
+          "evidenceIds": [
+            "a86246b0-8b15-4990-9d1b-06cbaf21d558"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S4",
+        "conflictExpected": true
+      },
+      "learningSource": true,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-CONFLICT",
+      "episodeCode": "CON-05",
+      "title": "Prospective episode after Knowledge activation",
+      "referenceTime": "2026-08-01T08:09:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "e2f2294c-204b-4198-a27a-f5821d141a20",
+          "evidenceIds": [
+            "8f100e7d-a27e-4959-b129-2b8ef672b405"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "dbfcf580-225f-487a-a58b-26a4cf300962",
+          "evidenceIds": [
+            "081792f0-2a08-41b5-99c7-df590a423a47"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S2",
+        "conflictExpected": true
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": true
+    },
+    {
+      "scenarioCode": "THESIS-TEMPORAL",
+      "episodeCode": "TMP-01",
+      "title": "Fresh CV outweighs stale field Observation",
+      "referenceTime": "2026-08-01T08:10:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "179839b3-6895-48d9-bd9b-70f7d252ed87",
+          "evidenceIds": [
+            "6067db0e-40d3-4b31-ba78-ff427ebd280f"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "c7e138b2-ff11-4b2a-82df-c9c3a9fbe15c",
+          "evidenceIds": [
+            "0bd4a135-d0c3-48ba-af7a-912e503e9fa7"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S2",
+        "conflictExpected": true,
+        "temporalReductionExpected": true
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-TEMPORAL",
+      "episodeCode": "TMP-02",
+      "title": "Fresh field Observation outweighs stale CV",
+      "referenceTime": "2026-08-01T08:11:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "b27a973e-c94a-4ac3-a6e4-1f3969d764c8",
+          "evidenceIds": [
+            "1db6af43-2131-43a7-8560-b8bc823b9aae"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "1dd81b52-5ab8-45b1-9cf8-fcd7f26fb28f",
+          "evidenceIds": [
+            "3e5b7938-465f-48c6-aba8-4484fc0d2e54"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S2",
+        "conflictExpected": true,
+        "temporalReductionExpected": true
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-TEMPORAL",
+      "episodeCode": "TMP-03",
+      "title": "All Evidence stale",
+      "referenceTime": "2026-08-01T08:12:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "ac389ce5-9a15-4171-9156-ab85d7238f03",
+          "evidenceIds": [
+            "08b5d535-f9e6-4dac-8ba9-697d805465da"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "222f3498-0310-4e93-b2fa-b53afa721213",
+          "evidenceIds": [
+            "6da250ab-9bcc-4326-91ed-fcab20b2f39d"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": true,
+        "temporalReductionExpected": true,
+        "reasonAnyOf": [
+          "INSUFFICIENT_TOTAL_EFFECTIVE_CONTRIBUTION"
+        ]
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-TEMPORAL",
+      "episodeCode": "TMP-04",
+      "title": "Near-horizon CV has reduced contribution",
+      "referenceTime": "2026-08-01T08:13:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "d1cd6b21-6be5-4bad-bb10-3c565c3afe6d",
+          "evidenceIds": [
+            "bf239733-699b-4bc7-bf55-c0b34318c64c"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "8bcf68f9-4dd7-4575-a74b-6336b7a91069",
+          "evidenceIds": [
+            "48b8ee09-81e3-4159-8ef3-b971c88c05dd"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S3",
+        "conflictExpected": true,
+        "temporalReductionExpected": true
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-TEMPORAL",
+      "episodeCode": "TMP-05",
+      "title": "Fresh full-state CV outweighs stale field report",
+      "referenceTime": "2026-08-01T08:14:00.000Z",
+      "observationCount": 2,
+      "evidenceCount": 2,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 2
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "c3ab6946-3433-48c0-a7b5-cd9e6f31e8ee",
+          "evidenceIds": [
+            "1ebfc9a3-0a03-4241-b6dd-29bfa8039f5c"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        },
+        {
+          "source": "FIELD",
+          "observationId": "d673323c-13f9-45b2-af8f-a5b828fd288e",
+          "evidenceIds": [
+            "0184c9f6-732f-496c-acd2-f1a4c28bc1e8"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "ESTIMATE",
+        "candidateState": "S4",
+        "conflictExpected": true,
+        "temporalReductionExpected": true
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-INSUFFICIENT",
+      "episodeCode": "ABS-01",
+      "title": "No Observation in the episode",
+      "referenceTime": "2026-08-01T08:15:00.000Z",
+      "observationCount": 0,
+      "evidenceCount": 0,
+      "qualificationCounts": {},
+      "observations": [],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": false,
+        "reasonAnyOf": [
+          "NO_CURRENT_EVIDENCE"
+        ]
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-INSUFFICIENT",
+      "episodeCode": "ABS-02",
+      "title": "Observation missing a resolvable target",
+      "referenceTime": "2026-08-01T08:16:00.000Z",
+      "observationCount": 1,
+      "evidenceCount": 0,
+      "qualificationCounts": {
+        "NOT_QUALIFIED": 1
+      },
+      "observations": [
+        {
+          "source": "FIELD",
+          "observationId": "46360603-b8e4-44e6-8f64-6a9c6a1c96d3",
+          "evidenceIds": [],
+          "qualificationOutcomes": [
+            "NOT_QUALIFIED"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": false,
+        "reasonAnyOf": [
+          "NO_CURRENT_EVIDENCE"
+        ]
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-INSUFFICIENT",
+      "episodeCode": "ABS-03",
+      "title": "Unsupported count unit prevents Evidence establishment",
+      "referenceTime": "2026-08-01T08:17:00.000Z",
+      "observationCount": 1,
+      "evidenceCount": 0,
+      "qualificationCounts": {
+        "NOT_QUALIFIED": 1
+      },
+      "observations": [
+        {
+          "source": "FIELD",
+          "observationId": "b8136344-d1e8-4c28-b5b8-75d78160c650",
+          "evidenceIds": [],
+          "qualificationOutcomes": [
+            "NOT_QUALIFIED"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": false,
+        "reasonAnyOf": [
+          "NO_CURRENT_EVIDENCE"
+        ]
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-INSUFFICIENT",
+      "episodeCode": "ABS-04",
+      "title": "Single crowd/field Evidence cannot use fallback",
+      "referenceTime": "2026-08-01T08:18:00.000Z",
+      "observationCount": 1,
+      "evidenceCount": 1,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 1
+      },
+      "observations": [
+        {
+          "source": "FIELD",
+          "observationId": "15d494a6-6dab-4e2a-af7e-564c4cfe6e9d",
+          "evidenceIds": [
+            "ab76b378-7ae4-4f45-814d-0f3ca9f87e83"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": false,
+        "reasonAnyOf": [
+          "INSUFFICIENT_INDEPENDENT_GROUPS",
+          "SINGLE_SOURCE_FALLBACK_NOT_PERMITTED"
+        ]
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    },
+    {
+      "scenarioCode": "THESIS-INSUFFICIENT",
+      "episodeCode": "ABS-05",
+      "title": "Single CV Evidence exceeds fallback maximum age",
+      "referenceTime": "2026-08-01T08:19:00.000Z",
+      "observationCount": 1,
+      "evidenceCount": 1,
+      "qualificationCounts": {
+        "QUALIFIED_WITH_LIMITATIONS": 1
+      },
+      "observations": [
+        {
+          "source": "CV",
+          "observationId": "5d477d2c-4406-4e05-99a2-33f2d324dbce",
+          "evidenceIds": [
+            "b5e7daf1-610e-47b6-ab96-14f6a6ebb3c8"
+          ],
+          "qualificationOutcomes": [
+            "QUALIFIED_WITH_LIMITATIONS"
+          ]
+        }
+      ],
+      "expected": {
+        "outcomeType": "SAFE_ABSTENTION",
+        "conflictExpected": false,
+        "temporalReductionExpected": true,
+        "reasonAnyOf": [
+          "INSUFFICIENT_INDEPENDENT_GROUPS",
+          "SINGLE_SOURCE_REQUIREMENTS_NOT_MET"
+        ]
+      },
+      "learningSource": false,
+      "prospectiveKnowledgeUse": false
+    }
+  ],
+  "nextStep": "Run the application lifecycle for each episode; do not insert Evaluation, Reasoning, Estimate, Safe Abstention, or Knowledge directly."
+}

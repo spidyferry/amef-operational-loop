@@ -1,0 +1,21 @@
+scenarioCode,episodeCode,title,referenceOffsetMinutes,observationCount,expectedOutcomeType,expectedCandidateState,conflictExpected,temporalReductionExpected,reasonAnyOf,learningSource,prospectiveKnowledgeUse
+THESIS-ALIGNED,ALN-01,Aligned S1 — low occupancy,0,2,ESTIMATE,S1,false,false,,false,false
+THESIS-ALIGNED,ALN-02,Aligned S2 — moderate occupancy,1,2,ESTIMATE,S2,false,false,,false,false
+THESIS-ALIGNED,ALN-03,Aligned S2 — upper S2 boundary,2,2,ESTIMATE,S2,false,false,,false,false
+THESIS-ALIGNED,ALN-04,Aligned S3 — almost full,3,2,ESTIMATE,S3,false,false,,false,false
+THESIS-ALIGNED,ALN-05,Aligned S4 — full capacity,4,2,ESTIMATE,S4,false,false,,false,false
+THESIS-CONFLICT,CON-01,Adjacent conflict with stronger CV support,5,2,ESTIMATE,S2,true,false,,false,false
+THESIS-CONFLICT,CON-02,Moderate equal conflict causing Safe Abstention,6,3,SAFE_ABSTENTION,,true,false,INSUFFICIENT_TOP_STATE_SUPPORT|INSUFFICIENT_SUPPORT_MARGIN,true,false
+THESIS-CONFLICT,CON-03,Severe equal conflict causing Safe Abstention,7,3,SAFE_ABSTENTION,,true,false,INSUFFICIENT_TOP_STATE_SUPPORT|INSUFFICIENT_SUPPORT_MARGIN,true,false
+THESIS-CONFLICT,CON-04,Adjacent conflict with stronger field support,8,3,ESTIMATE,S4,true,false,,true,false
+THESIS-CONFLICT,CON-05,Prospective episode after Knowledge activation,9,2,ESTIMATE,S2,true,false,,false,true
+THESIS-TEMPORAL,TMP-01,Fresh CV outweighs stale field Observation,10,2,ESTIMATE,S2,true,true,,false,false
+THESIS-TEMPORAL,TMP-02,Fresh field Observation outweighs stale CV,11,2,ESTIMATE,S2,true,true,,false,false
+THESIS-TEMPORAL,TMP-03,All Evidence stale,12,2,SAFE_ABSTENTION,,true,true,INSUFFICIENT_TOTAL_EFFECTIVE_CONTRIBUTION,false,false
+THESIS-TEMPORAL,TMP-04,Near-horizon CV has reduced contribution,13,2,ESTIMATE,S3,true,true,,false,false
+THESIS-TEMPORAL,TMP-05,Fresh full-state CV outweighs stale field report,14,2,ESTIMATE,S4,true,true,,false,false
+THESIS-INSUFFICIENT,ABS-01,No Observation in the episode,15,0,SAFE_ABSTENTION,,false,false,NO_CURRENT_EVIDENCE,false,false
+THESIS-INSUFFICIENT,ABS-02,Observation missing a resolvable target,16,1,SAFE_ABSTENTION,,false,false,NO_CURRENT_EVIDENCE,false,false
+THESIS-INSUFFICIENT,ABS-03,Unsupported count unit prevents Evidence establishment,17,1,SAFE_ABSTENTION,,false,false,NO_CURRENT_EVIDENCE,false,false
+THESIS-INSUFFICIENT,ABS-04,Single crowd/field Evidence cannot use fallback,18,1,SAFE_ABSTENTION,,false,false,INSUFFICIENT_INDEPENDENT_GROUPS|SINGLE_SOURCE_FALLBACK_NOT_PERMITTED,false,false
+THESIS-INSUFFICIENT,ABS-05,Single CV Evidence exceeds fallback maximum age,19,1,SAFE_ABSTENTION,,false,true,INSUFFICIENT_INDEPENDENT_GROUPS|SINGLE_SOURCE_REQUIREMENTS_NOT_MET,false,false

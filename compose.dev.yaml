@@ -1,0 +1,205 @@
+name: parkease-dev
+
+x-dev-environment: &dev-environment
+  NODE_ENV: development
+  APP_URL: http://localhost:${PORT:-3000}
+  PORT: "3000"
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: ${POSTGRES_DB:-parkease}
+  POSTGRES_USER: ${POSTGRES_USER:-parkease}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-parkease_dev_password}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-parkease}:${POSTGRES_PASSWORD:-parkease_dev_password}@postgres:5432/${POSTGRES_DB:-parkease}?schema=public
+  MINIO_ENDPOINT: minio
+  MINIO_PORT: "9000"
+  MINIO_CONSOLE_PORT: "9001"
+  MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-parkease_access_key}
+  MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-parkease_minio_dev_password}
+  MINIO_BUCKET: ${MINIO_BUCKET:-parkease}
+  AUTH_SECRET: ${AUTH_SECRET:-parkease-development-auth-secret-change-me}
+  SEED_DEMO_ACCOUNTS: "true"
+  SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@parkease.local}
+  SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-parkease_dev_password}
+  SEED_CONTRIBUTOR_EMAIL: ${SEED_CONTRIBUTOR_EMAIL:-contributor@parkease.local}
+  SEED_CONTRIBUTOR_PASSWORD: ${SEED_CONTRIBUTOR_PASSWORD:-parkease_dev_password}
+  SEED_OFFICER_EMAIL: ${SEED_OFFICER_EMAIL:-officer@parkease.local}
+  SEED_OFFICER_PASSWORD: ${SEED_OFFICER_PASSWORD:-parkease_dev_password}
+  SEED_RESEARCHER_EMAIL: ${SEED_RESEARCHER_EMAIL:-researcher@parkease.local}
+  SEED_RESEARCHER_PASSWORD: ${SEED_RESEARCHER_PASSWORD:-parkease_dev_password}
+  SEED_CONFORMANCE_EMAIL: ${SEED_CONFORMANCE_EMAIL:-conformance@parkease.local}
+  SEED_CONFORMANCE_PASSWORD: ${SEED_CONFORMANCE_PASSWORD:-parkease_dev_password}
+  CV_ADAPTER_URL: ${CV_ADAPTER_URL:-http://cv-mock:4010/infer}
+  CV_ADAPTER_TIMEOUT_MS: ${CV_ADAPTER_TIMEOUT_MS:-5000}
+  ARTIFACT_MAX_BYTES: ${ARTIFACT_MAX_BYTES:-26214400}
+  ARTIFACT_SIGNED_URL_TTL_SECONDS: ${ARTIFACT_SIGNED_URL_TTL_SECONDS:-300}
+  MODEL_RUNTIME_URL: ${MODEL_RUNTIME_URL:-http://model-runtime:4020}
+  MODEL_OUTPUT_SCHEMA_VERSION: ${MODEL_OUTPUT_SCHEMA_VERSION:-parkease-model-output-v1}
+
+services:
+  postgres:
+    image: postgres:16.4-alpine3.20
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-parkease}
+      POSTGRES_USER: ${POSTGRES_USER:-parkease}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-parkease_dev_password}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "${POSTGRES_PORT_HOST:-5432}:5432"
+    volumes:
+      - parkease_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - parkease-net
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2024-08-03T04-33-23Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-parkease_access_key}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-parkease_minio_dev_password}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - parkease_miniodata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - parkease-net
+
+  minio-init:
+    image: minio/mc:latest
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-parkease_access_key}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-parkease_minio_dev_password}
+      MINIO_BUCKET: ${MINIO_BUCKET:-parkease}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mc alias set local http://minio:9000 "$${MINIO_ACCESS_KEY}" "$${MINIO_SECRET_KEY}"
+        mc mb --ignore-existing "local/$${MINIO_BUCKET}"
+        mc anonymous set none "local/$${MINIO_BUCKET}"
+        echo "Bucket $${MINIO_BUCKET} is ready"
+    networks:
+      - parkease-net
+
+  app:
+    image: parkease-app:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build
+    restart: unless-stopped
+    working_dir: /app
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        npx prisma generate
+        npx prisma migrate deploy
+        npm run db:seed
+        npm run dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      <<: *dev-environment
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - parkease_node_modules:/app/node_modules
+      - parkease_next_cache:/app/.next
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    networks:
+      - parkease-net
+
+  worker:
+    image: parkease-app:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build
+    profiles: ["worker"]
+    restart: unless-stopped
+    working_dir: /app
+    command: ["npx", "tsx", "scripts/operational-worker.ts"]
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      <<: *dev-environment
+      WORKER_ID: ${WORKER_ID:-parkease-worker-dev-1}
+      WORKER_POLL_MS: ${WORKER_POLL_MS:-15000}
+    volumes:
+      - .:/app
+      - parkease_node_modules:/app/node_modules
+    networks:
+      - parkease-net
+
+  cv-mock:
+    image: node:20.16.0-alpine3.20
+    profiles: ["cv"]
+    working_dir: /srv
+    volumes:
+      - ./scripts/cv-mock-server.mjs:/srv/cv-mock-server.mjs:ro
+    command: ["node", "/srv/cv-mock-server.mjs"]
+    environment:
+      PORT: "4010"
+    ports:
+      - "4010:4010"
+    networks:
+      - parkease-net
+
+  model-runtime:
+    image: node:20.16.0-alpine3.20
+    profiles: ["model-runtime"]
+    working_dir: /srv
+    volumes:
+      - ./scripts/cv-mock-server.mjs:/srv/model-runtime.mjs:ro
+    command: ["node", "/srv/model-runtime.mjs"]
+    environment:
+      PORT: "4020"
+      MODEL_OUTPUT_SCHEMA_VERSION: ${MODEL_OUTPUT_SCHEMA_VERSION:-parkease-model-output-v1}
+    ports:
+      - "4020:4020"
+    networks:
+      - parkease-net
+
+volumes:
+  parkease_pgdata:
+  parkease_miniodata:
+  parkease_node_modules:
+  parkease_next_cache:
+
+networks:
+  parkease-net:
+    driver: bridge

@@ -1,0 +1,15 @@
+groups:
+  - name: parkease
+    rules:
+      - alert: ParkEaseTargetDown
+        expr: up == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "ParkEase target is unavailable" }
+      - alert: WorkerHeartbeatMissing
+        expr: time() - parkease_worker_heartbeat_timestamp_seconds > 120
+        for: 2m
+        labels: { severity: critical }
+      - alert: TechnicalFailuresRepeated
+        expr: increase(parkease_technical_failures_total[10m]) > 5
+        labels: { severity: warning }

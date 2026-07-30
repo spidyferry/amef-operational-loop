@@ -1,0 +1,5 @@
+scenarioCode,scenarioName,episodeCount,passedEpisodes,failedEpisodes,scenarioPassed,estimateCount,safeAbstentionCount,traceabilityCompleteCount
+THESIS-ALIGNED,Evidence memadai dan selaras,5,5,0,true,5,0,5
+THESIS-CONFLICT,Conflict sederhana,5,5,0,true,3,2,5
+THESIS-TEMPORAL,Evidence stale atau tidak relevan secara temporal,5,5,0,true,4,1,5
+THESIS-INSUFFICIENT,Tidak ada Evidence yang memadai,5,5,0,true,0,5,5

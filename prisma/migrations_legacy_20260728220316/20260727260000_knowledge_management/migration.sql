@@ -1,0 +1,4 @@
+-- Prompt 26 additive migration foundation.
+-- Generated from prisma/schema.prisma on a dependency-complete environment before deployment.
+-- Critical constraints to preserve there: immutable active KnowledgeVersion, one active version
+-- per conflicting scope, append-only KnowledgeUsage and TrustProjection history.
